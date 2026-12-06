@@ -66,6 +66,9 @@
   .instalar .txt { flex:1; font-size:15px; line-height:1.35; }
   .instalar button { border:0; background:#f6d9a3; color:#5a2e14; font-weight:700; font-size:15px; border-radius:10px; padding:10px 12px; }
   .instalar .cerrar { background:none; color:#f6d9a3; padding:6px; font-size:20px; }
+  .instalar { flex-wrap:wrap; }
+  .instalar .cerrar { order:3; align-self:flex-start; }
+  #instalarBtn { order:4; flex:1 1 100%; padding:14px; font-size:18px; }
   .guia { position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:40; display:none; align-items:flex-end; justify-content:center; }
   .guia.visible { display:flex; }
   .guia .hoja { background:#fff; width:100%; max-width:620px; border-radius:18px 18px 0 0; padding:20px 18px calc(24px + env(safe-area-inset-bottom)); }
@@ -315,7 +318,7 @@
   function ocultarInstalar() { document.getElementById('instalar').style.display = 'none'; }
   function mostrarInstalar() {
     if (instalada) return;
-    document.getElementById('instalarTxt').innerHTML = '<b>Instalá Buen Provecho</b><br>Queda en tu pantalla de inicio como una app más.';
+    document.getElementById('instalarTxt').innerHTML = '<b>Instalá Buen Provecho</b><br>Queda en tu pantalla de inicio.';
     document.getElementById('instalarBtn').style.display = 'inline-block';
     document.getElementById('instalar').style.display = 'flex';
   }
