@@ -14,13 +14,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Buen Provecho">
 <style>
-  :root { --tinta:#1f2328; --gris:#5f6368; --linea:#e3e5e8; --fondo:#f6f1e8; --verde:#188038; --verdeclaro:#e6f4ea; --marron:#5a2e14; --crema:#f6d9a3; --naranja:#b06000; --azul:#1a73e8; --azulclaro:#eef3fb; --rojo:#c5221f; }
+  :root { --tinta:#1f2328; --gris:#5f6368; --linea:#e3e5e8; --fondo:#f6f1e8; --verde:#188038; --verdeclaro:#e6f4ea; --marron:#5a2e14; --crema:#f6d9a3; --cremaclaro:#fbf0dc; --naranja:#b06000; --azul:#1a73e8; --azulclaro:#eef3fb; --rojo:#c5221f; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--tinta); background:var(--fondo); font-size:17px; padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
-  header { background:#fff; border-bottom:1px solid var(--linea); padding:calc(12px + env(safe-area-inset-top)) 16px 12px; position:sticky; top:0; z-index:5; }
+  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--tinta); background:var(--fondo); font-size:17px; padding-bottom:calc(150px + env(safe-area-inset-bottom)); }
+  header { background:#fff; border-bottom:1px solid var(--linea); padding:calc(10px + env(safe-area-inset-top)) 16px 10px; position:sticky; top:0; z-index:5; }
   .marca-app { display:flex; align-items:center; gap:10px; }
-  .marca-app img { width:44px; height:44px; border-radius:10px; }
-  header h1 { font-size:21px; margin:0; }
+  .marca-app img { width:40px; height:40px; border-radius:10px; }
+  header h1 { font-size:20px; margin:0; }
   header .sub { font-size:13px; color:var(--gris); }
   .pasos { display:flex; gap:6px; margin-top:10px; }
   .pasos span { flex:1; height:6px; border-radius:3px; background:#e3e5e8; }
@@ -33,49 +33,105 @@
   label.campo small { display:block; font-weight:400; color:var(--gris); font-size:14px; margin-top:2px; }
   input[type=text], input[type=tel], textarea { width:100%; font-size:19px; padding:13px; border:2px solid #c7cbd1; border-radius:12px; margin-bottom:14px; font-family:inherit; }
   input:focus, textarea:focus { outline:none; border-color:var(--azul); }
-  .boton { display:block; width:100%; border:0; border-radius:14px; padding:16px; font-size:18px; font-weight:700; background:var(--verde); color:#fff; }
-  .boton.sec { background:#fff; color:var(--azul); border:1px solid #c7cbd1; font-weight:600; }
-  .boton:disabled { opacity:.6; }
-  .fijo { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--linea); padding:12px 14px calc(12px + env(safe-area-inset-bottom)); z-index:6; }
-  .fijo .dentro { max-width:620px; margin:0 auto; display:flex; gap:10px; align-items:center; }
-  .fijo .dentro .boton { flex:1; }
-  .fijo .atras { flex:0 0 auto; width:auto; padding:16px 18px; }
+  .boton { display:block; width:100%; border:0; border-radius:14px; padding:15px; font-size:18px; font-weight:700; background:var(--verde); color:#fff; }
+  .boton.sec { background:#fff; color:var(--marron); border:2px solid #d9cbb5; font-weight:600; }
+  .boton:disabled { opacity:.45; }
+  .titulo-grupo { font-size:13px; font-weight:700; color:var(--gris); text-transform:uppercase; letter-spacing:.05em; margin:10px 0 6px; }
+  .alerta { background:#fef7e0; color:#7a4100; border-radius:12px; padding:12px 14px; font-size:15px; line-height:1.4; margin-bottom:14px; }
+  .cargando { text-align:center; color:var(--gris); padding:60px 0; }
+
+  /* Barra de abajo: botones de la pantalla + pestañas */
+  .fijo { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--linea); z-index:6; padding-bottom:env(safe-area-inset-bottom); }
+  .fijo .acciones { max-width:620px; margin:0 auto; display:flex; gap:10px; padding:10px 14px; }
+  .fijo .acciones .boton { flex:1; }
+  .fijo .acciones .boton.sec { flex:0 0 auto; width:auto; padding:15px 16px; }
+  .pestanas { display:flex; max-width:620px; margin:0 auto; border-top:1px solid var(--linea); }
+  .pestanas button { flex:1; border:0; background:none; padding:7px 2px 8px; font-size:12px; color:var(--gris); display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .pestanas svg { width:25px; height:25px; }
+  .pestanas button.activa { color:var(--marron); font-weight:700; }
+
+  /* Inicio */
+  .portada { position:relative; border-radius:18px; overflow:hidden; margin-bottom:14px; background:var(--marron); }
+  .portada .fotos { display:grid; grid-template-columns:2fr 1fr; grid-template-rows:1fr 1fr; gap:3px; height:210px; }
+  .portada .fotos img { width:100%; height:100%; object-fit:cover; display:block; }
+  .portada .fotos img:first-child { grid-row:1 / 3; }
+  .portada .texto { position:absolute; left:0; right:0; bottom:0; padding:40px 16px 14px; background:linear-gradient(transparent, rgba(40,18,6,.85)); color:#fff; }
+  .portada .hola { font-size:25px; font-weight:800; }
+  .portada .prox { font-size:14px; opacity:.92; margin-top:2px; }
+  .grande { display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:#fff; border:1px solid var(--linea); border-radius:16px; padding:16px; margin-bottom:12px; font-size:18px; font-weight:700; color:var(--tinta); }
+  .grande .ic { flex:0 0 50px; height:50px; border-radius:14px; display:flex; align-items:center; justify-content:center; background:var(--cremaclaro); color:var(--marron); }
+  .grande .ic svg { width:28px; height:28px; }
+  .grande.prin { background:var(--verde); color:#fff; border-color:var(--verde); }
+  .grande.prin .ic { background:rgba(255,255,255,.18); color:#fff; }
+  .grande.prin small { color:#e6f4ea; }
+  .grande small { display:block; font-weight:400; font-size:14px; color:var(--gris); margin-top:2px; line-height:1.3; }
+  .grande .flecha-d { margin-left:auto; font-size:22px; opacity:.6; }
+  .progreso { background:#fff; border:1px solid var(--linea); border-radius:14px; padding:12px 14px; margin-bottom:14px; }
+  .progreso .barra { height:10px; background:#eee7da; border-radius:5px; margin-top:8px; overflow:hidden; }
+  .progreso .barra div { height:10px; background:var(--verde); border-radius:5px; transition:width .3s; }
+
+  /* Elegir */
+  .chips { display:flex; gap:8px; overflow-x:auto; margin:0 -14px 12px; padding:0 14px 4px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chips button { flex:0 0 auto; border:2px solid #d9cbb5; background:#fff; border-radius:22px; padding:8px 13px; font-size:15px; color:var(--tinta); white-space:nowrap; }
+  .chips button.ok { border-color:#a8dab5; background:var(--verdeclaro); color:var(--verde); }
+  .chips button.activa { background:var(--marron); border-color:var(--marron); color:#fff; font-weight:700; }
+  .cab-dia { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:4px; }
+  .cab-dia h2 { margin:0; font-size:22px; }
+  .cab-dia .n { font-size:14px; color:var(--gris); white-space:nowrap; margin-top:5px; }
+  .hasta { font-size:13px; color:var(--gris); margin-bottom:10px; }
+  .etapas { display:flex; gap:8px; margin-bottom:12px; }
+  .etapas button { flex:1; border:0; border-radius:12px; padding:10px 8px; font-size:15px; font-weight:600; background:#ece4d6; color:#7a6a55; }
+  .etapas button.activa { background:var(--marron); color:#fff; }
+  .etapas button.hecha { background:var(--verdeclaro); color:var(--verde); }
+  .tarjeta { position:relative; background:#fff; border:3px solid transparent; border-radius:18px; overflow:hidden; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.08); cursor:pointer; }
+  .tarjeta img.foto { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#f3ece0; }
+  .tarjeta .cuerpo { padding:12px 14px 14px; }
+  .tarjeta .tipo { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; margin-bottom:3px; }
+  .tipo.c { color:var(--naranja); } .tipo.v { color:var(--verde); } .tipo.p { color:#8a4f9e; }
+  .tarjeta .nom { font-size:19px; font-weight:700; line-height:1.25; }
+  .tarjeta .ing { font-size:14px; color:var(--gris); margin-top:4px; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .tarjeta .nota { font-size:13px; color:#0d652d; background:var(--verdeclaro); border-radius:8px; padding:6px 8px; margin-top:8px; }
+  .tarjeta.elegida { border-color:var(--verde); }
+  .tarjeta .marca-ok { position:absolute; top:10px; right:10px; width:40px; height:40px; border-radius:20px; background:rgba(255,255,255,.92); border:2px solid #fff; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; color:transparent; box-shadow:0 1px 4px rgba(0,0,0,.25); }
+  .tarjeta.elegida .marca-ok { background:var(--verde); color:#fff; }
+  .info { position:absolute; top:10px; left:10px; border:0; background:rgba(255,255,255,.95); color:var(--marron); font-weight:700; font-size:14px; border-radius:16px; padding:7px 12px; box-shadow:0 1px 4px rgba(0,0,0,.25); }
+  .tarjeta.chica { display:flex; align-items:center; }
+  .tarjeta.chica img.foto { width:104px; height:104px; aspect-ratio:auto; flex:0 0 104px; }
+  .tarjeta.chica .marca-ok { position:static; margin:0 12px 0 auto; flex:0 0 40px; border-color:#d9cbb5; }
+  .guardando-txt { font-size:13px; font-weight:700; border-radius:12px; padding:5px 10px; background:#e8f0fe; color:#1a56c4; white-space:nowrap; }
+
+  /* Mi pedido */
+  .listo { text-align:center; background:var(--verdeclaro); color:#0d652d; border-radius:18px; padding:20px 16px; margin-bottom:14px; }
+  .listo .check { width:60px; height:60px; border-radius:30px; background:var(--verde); color:#fff; font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 8px; }
+  .listo b { font-size:22px; display:block; }
+  .falta { background:#fef3d6; color:#7a4100; border-radius:16px; padding:14px; margin-bottom:14px; font-size:16px; }
+  .dia-res { background:#fff; border:1px solid var(--linea); border-radius:16px; padding:12px; margin-bottom:12px; width:100%; text-align:left; font-size:16px; color:var(--tinta); display:block; }
+  .dia-res:disabled { color:var(--tinta); opacity:1; }
+  .dia-res .cab { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; }
+  .dia-res .cab b { font-size:17px; }
+  .dia-res .par { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .dia-res .item { display:flex; gap:8px; align-items:center; font-size:14px; line-height:1.25; }
+  .dia-res .item img { width:56px; height:56px; border-radius:10px; object-fit:cover; flex:0 0 56px; }
+  .dia-res .item small { display:block; color:var(--gris); font-size:12px; }
+  .dia-res .vacio { color:var(--gris); font-size:15px; }
+  .estado { font-size:13px; font-weight:700; border-radius:12px; padding:5px 10px; white-space:nowrap; }
+  .estado.ok { background:var(--verdeclaro); color:var(--verde); }
+  .estado.falta { background:#fef3d6; color:#8a5a00; padding:5px 10px; margin:0; font-size:13px; }
+  .estado.cerrado { background:#eceff1; color:#5f6368; }
+
+  /* Opinión y datos */
+  .temas { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .temas button { border:2px solid #d9cbb5; background:#fff; border-radius:22px; padding:10px 14px; font-size:16px; color:var(--tinta); }
+  .temas button.activa { background:var(--marron); border-color:var(--marron); color:#fff; font-weight:700; }
   .marca { display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:#fff; border:2px solid var(--linea); border-radius:14px; padding:14px; margin-bottom:10px; font-size:17px; color:var(--tinta); }
   .marca .tilde { flex:0 0 28px; height:28px; border-radius:8px; border:2px solid #9aa0a6; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; }
   .marca.si { border-color:var(--verde); background:var(--verdeclaro); }
   .marca.si .tilde { background:var(--verde); border-color:var(--verde); }
   .marca small { display:block; color:var(--gris); font-size:14px; margin-top:2px; }
-  .saludo { display:flex; justify-content:space-between; align-items:center; gap:10px; }
-  .saludo .chico { font-size:14px; color:var(--gris); }
-  .boton-chico { border:1px solid #c7cbd1; background:#fff; color:var(--azul); border-radius:10px; padding:10px 14px; font-size:15px; font-weight:600; white-space:nowrap; }
-  .progreso { background:#fff; border:1px solid var(--linea); border-radius:14px; padding:12px 14px; margin-bottom:14px; }
-  .progreso .barra { height:10px; background:#eee7da; border-radius:5px; margin-top:8px; overflow:hidden; }
-  .progreso .barra div { height:10px; background:var(--verde); border-radius:5px; transition:width .3s; }
-  .dia { background:#fff; border:1px solid var(--linea); border-radius:16px; padding:14px; margin-bottom:16px; }
-  .dia .cab { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  .dia h2 { font-size:19px; margin:0; }
-  .dia .hasta { font-size:13px; color:var(--gris); margin:3px 0 10px; }
-  .estado { font-size:13px; font-weight:700; border-radius:12px; padding:5px 10px; white-space:nowrap; }
-  .estado.ok { background:var(--verdeclaro); color:var(--verde); }
-  .estado.falta { background:#fef3d6; color:#8a5a00; }
-  .estado.cerrado { background:#eceff1; color:#5f6368; }
-  .estado.guardando { background:#e8f0fe; color:#1a56c4; }
-  .titulo-grupo { font-size:13px; font-weight:700; color:var(--gris); text-transform:uppercase; letter-spacing:.05em; margin:10px 0 6px; }
-  .plato { display:flex; gap:12px; align-items:center; width:100%; text-align:left; background:#fff; border:2px solid var(--linea); border-radius:14px; padding:8px; margin-bottom:8px; font-size:16px; color:var(--tinta); position:relative; }
-  .plato img { width:84px; height:84px; border-radius:12px; flex:0 0 84px; object-fit:cover; background:#f3ece0; }
-  .plato .tipo { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin-bottom:3px; }
-  .plato .tipo.c { color:var(--naranja); } .plato .tipo.v { color:var(--verde); }
-  .plato .nota { font-size:13px; color:var(--gris); margin-top:4px; }
-  .plato.elegido, .postre.elegido { border-color:var(--verde); background:var(--verdeclaro); }
-  .plato.elegido::after, .postre.elegido::after { content:"✓"; position:absolute; top:6px; right:8px; background:var(--verde); color:#fff; font-size:13px; font-weight:700; width:22px; height:22px; border-radius:11px; display:flex; align-items:center; justify-content:center; }
-  .postres { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
-  .postre { position:relative; background:#fff; border:2px solid var(--linea); border-radius:14px; padding:6px; text-align:center; font-size:13px; line-height:1.25; color:var(--tinta); }
-  .postre img { width:100%; aspect-ratio:1; border-radius:10px; object-fit:cover; display:block; margin-bottom:5px; background:#f3ece0; }
-  .cerrado-txt { display:flex; gap:10px; align-items:center; background:#f4f1ec; border-radius:12px; padding:8px; font-size:15px; color:var(--gris); margin-bottom:6px; }
-  .cerrado-txt img { width:56px; height:56px; border-radius:10px; opacity:.85; }
-  .aviso { position:fixed; left:12px; right:12px; bottom:calc(90px + env(safe-area-inset-bottom)); background:#323232; color:#fff; padding:14px; border-radius:12px; font-size:16px; display:none; z-index:30; }
+
+  .aviso { position:fixed; left:12px; right:12px; bottom:calc(150px + env(safe-area-inset-bottom)); background:#323232; color:#fff; padding:14px; border-radius:12px; font-size:16px; display:none; z-index:30; }
   .aviso.error { background:var(--rojo); }
-  .cargando { text-align:center; color:var(--gris); padding:60px 0; }
   .instalar { display:none; background:var(--marron); color:#fff; border-radius:14px; padding:14px; margin-bottom:14px; align-items:center; gap:12px; flex-wrap:wrap; }
   .instalar img { width:44px; height:44px; border-radius:10px; flex:0 0 44px; }
   .instalar .txt { flex:1; font-size:15px; line-height:1.35; }
@@ -83,25 +139,31 @@
   #instalarBtn { order:4; flex:1 1 100%; border:0; background:var(--crema); color:var(--marron); font-weight:700; font-size:18px; border-radius:12px; padding:14px; }
   .guia { position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:40; display:none; align-items:flex-end; justify-content:center; }
   .guia.visible { display:flex; }
-  .guia .hoja { background:#fff; width:100%; max-width:620px; border-radius:18px 18px 0 0; padding:20px 18px calc(24px + env(safe-area-inset-bottom)); }
-  .guia h3 { margin:0 0 6px; font-size:20px; }
+  .guia .hoja { background:#fff; width:100%; max-width:620px; border-radius:18px 18px 0 0; padding:20px 18px calc(24px + env(safe-area-inset-bottom)); max-height:92vh; overflow-y:auto; }
+  .guia h3 { margin:0 0 6px; font-size:21px; }
   .guia ol { padding-left:22px; margin:10px 0 16px; font-size:17px; line-height:1.5; }
   .guia .ico { display:inline-flex; vertical-align:middle; width:26px; height:26px; border:1px solid #c7cbd1; border-radius:6px; align-items:center; justify-content:center; margin:0 2px; }
   .guia .flecha { text-align:center; font-size:34px; color:var(--marron); position:fixed; bottom:calc(8px + env(safe-area-inset-bottom)); left:0; right:0; display:none; animation:baja 1s ease-in-out infinite; }
+  .guia .boton + .boton { margin-top:10px; }
+  .guia .foto-info { width:calc(100% + 36px); margin:-20px -18px 14px; aspect-ratio:16/9; object-fit:cover; display:block; border-radius:18px 18px 0 0; }
+  .etiquetas { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 14px; }
+  .etiquetas span { font-size:13px; font-weight:700; border-radius:12px; padding:5px 10px; background:var(--cremaclaro); color:var(--marron); }
+  .etiquetas span.v { background:var(--verdeclaro); color:var(--verde); }
+  .gracias { text-align:center; }
+  .gracias .check { width:64px; height:64px; border-radius:32px; background:var(--verde); color:#fff; font-size:34px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:4px auto 10px; }
   @keyframes baja { 0%,100% { transform:translateY(0); } 50% { transform:translateY(8px); } }
-  .alerta { background:#fef7e0; color:#7a4100; border-radius:12px; padding:12px 14px; font-size:15px; line-height:1.4; margin-bottom:14px; }
 </style>
 </head>
 <body>
 <header>
-  <div class="marca-app"><img src="icons/icon-192.png" alt=""><div><h1>Buen Provecho</h1><div class="sub">Tu vianda, a tu gusto</div></div></div>
+  <div class="marca-app"><img src="icons/icon-192.png" alt=""><div><h1>Buen Provecho</h1><div class="sub" id="subtitulo">Tu vianda, a tu gusto</div></div></div>
   <div id="pasosZona" style="display:none"><div class="pasos" id="pasos"><span></span><span></span></div><div class="pasos-txt" id="pasosTxt"></div></div>
 </header>
 <main>
   <div class="instalar" id="instalar"><img src="icons/icon-192.png" alt=""><div class="txt"><b>Instalá Buen Provecho</b><br>Queda en tu pantalla de inicio.</div><button class="cerrar" aria-label="Cerrar" onclick="ocultarInstalar()">×</button><button id="instalarBtn">Instalar app</button></div>
   <div id="contenido"><div class="cargando">Cargando el menú…</div></div>
 </main>
-<div class="fijo" id="fijo" style="display:none"><div class="dentro" id="fijoDentro"></div></div>
+<div class="fijo" id="fijo" style="display:none"><div class="acciones" id="acciones"></div><nav class="pestanas" id="pestanas"></nav></div>
 <div class="aviso" id="aviso"></div>
 <div class="guia" id="guia" onclick="if(event.target===this)cerrarGuia()"><div class="hoja" id="guiaHoja"></div><div class="flecha" id="guiaFlecha">⬇</div></div>
 
@@ -126,17 +188,23 @@
     'Alergia': 'Contanos a qué sos alérgico.',
     'Otra': 'Contanos cuál es.'
   };
+  var TEMAS = ['La comida', 'Las porciones', 'La entrega', 'La app', 'Otra cosa'];
 
   var menu = null, vista = 'cargando', ocupado = false;
   var yo = { nombre: '', celular: '', restricciones: [], detalle: '', acepta: false, registrado: false };
-  var elecciones = {}, postresPendientes = {}, guardando = {};
+  var elecciones = {}, guardando = {};
   var borrador = null;
+  var paso = { fecha: null, etapa: 'plato' };
+  var opinion = { tema: '', texto: '' };
+  var recienTerminado = false;
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function leer(k) { try { var t = localStorage.getItem(k); return t ? JSON.parse(t) : null; } catch (e) { return null; } }
   function guardarLs(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function guardarYo() { guardarLs('bp-yo', yo); }
   function guardarElecciones() { guardarLs('bp-elecciones', elecciones); }
+  function primerNombre() { return String(yo.nombre).trim().split(' ')[0]; }
+  function celiaco() { return yo.restricciones.indexOf('Celíaco (sin TACC)') > -1; }
 
   function avisar(texto, error) {
     var a = document.getElementById('aviso');
@@ -159,11 +227,28 @@
     return 'fotos/' + (esPostre ? 'postre' : 'plato') + '.jpg';
   }
 
-  function pie(html) {
-    var f = document.getElementById('fijo');
-    if (!html) { f.style.display = 'none'; return; }
-    document.getElementById('fijoDentro').innerHTML = html; f.style.display = 'block';
+  // ---------- Barra de abajo ----------
+  var ICONOS = {
+    inicio: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    elegir: '<circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/><path d="M2 4v6a2 2 0 0 0 2 2M4 4v16M22 4c-1.5 1-2 3-2 5s1 3 2 3v8"/>',
+    pedido: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/>',
+    opinion: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    datos: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'
+  };
+  var PESTANAS = [['inicio', 'Inicio'], ['elegir', 'Elegir'], ['pedido', 'Mi pedido'], ['opinion', 'Opinión'], ['datos', 'Mis datos']];
+  function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONOS[n] + '</svg>'; }
+
+  function barra(acciones, conPestanas) {
+    var f = document.getElementById('fijo'), a = document.getElementById('acciones'), p = document.getElementById('pestanas');
+    a.innerHTML = acciones || ''; a.style.display = acciones ? 'flex' : 'none';
+    if (conPestanas) {
+      p.innerHTML = PESTANAS.map(function (x) { return '<button class="' + (vista === x[0] ? 'activa' : '') + '" onclick="ir(\'' + x[0] + '\')">' + svg(x[0]) + x[1] + '</button>'; }).join('');
+      p.style.display = 'flex';
+    } else p.style.display = 'none';
+    f.style.display = acciones || conPestanas ? 'block' : 'none';
+    requestAnimationFrame(function () { document.body.style.paddingBottom = (f.style.display === 'none' ? 20 : f.offsetHeight + 20) + 'px'; });
   }
+
   function pasos(n) {
     var z = document.getElementById('pasosZona');
     if (!n) { z.style.display = 'none'; return; }
@@ -172,11 +257,21 @@
     document.getElementById('pasosTxt').textContent = n === 1 ? 'Paso 1 de 2: tus datos (una sola vez)' : 'Paso 2 de 2: restricciones';
   }
 
+  var PANTALLAS = { datos: function () { return pantallaDatos(); }, restricciones: function () { return pantallaRestricciones(); }, inicio: function () { return pantallaInicio(); }, elegir: function () { return pantallaElegir(); }, pedido: function () { return pantallaPedido(); }, opinion: function () { return pantallaOpinion(); } };
   function dibujar(mantenerScroll) {
     var y = window.scrollY;
-    var h = vista === 'datos' ? pantallaDatos() : vista === 'restricciones' ? pantallaRestricciones() : vista === 'semana' ? pantallaSemana() : '<div class="cargando">Cargando el menú…</div>';
-    document.getElementById('contenido').innerHTML = h;
+    var f = PANTALLAS[vista];
+    document.getElementById('contenido').innerHTML = f ? f() : '<div class="cargando">Cargando el menú…</div>';
+    document.getElementById('instalar').style.display = !instalada && (pedidoInstalar || esIOS || mostrarSiempre) && !instalarOculto && (vista === 'inicio' || (vista === 'datos' && !yo.registrado)) ? 'flex' : 'none';
     window.scrollTo(0, mantenerScroll ? y : 0);
+  }
+
+  function ir(v) {
+    if (!yo.registrado) return;
+    if (v === 'datos') borrador = null;
+    if (v === 'elegir' && (vista !== 'elegir')) empezarEleccion();
+    if (v !== 'pedido') recienTerminado = false;
+    vista = v; dibujar();
   }
 
   // ---------- Arranque ----------
@@ -185,12 +280,14 @@
       menu = d; guardarLs('bp-menu', d);
       if (yo.registrado) {
         Object.keys(d.elegidos || {}).forEach(function (f) {
+          if (guardando[f]) return;
           var e = d.elegidos[f];
           elecciones[f] = typeof e === 'string' ? { plato: e, postre: '' } : e;
         });
         guardarElecciones();
       }
-      if (vista === 'cargando' || vista === 'semana') { vista = yo.registrado ? 'semana' : 'datos'; dibujar(true); }
+      if (vista === 'cargando') vista = yo.registrado ? 'inicio' : 'datos';
+      if (vista !== 'datos' && vista !== 'restricciones' && vista !== 'opinion') dibujar(true);
     });
   }
 
@@ -201,13 +298,13 @@
     elecciones = leer('bp-elecciones') || {};
     var m = leer('bp-menu');
     if (yo.registrado && yo.nombre && yo.celular) {
-      if (m) { menu = m; vista = 'semana'; dibujar(); }
+      if (m) { menu = m; vista = 'inicio'; dibujar(); }
     } else {
       yo.registrado = false;
       vista = 'datos'; dibujar();
     }
     cargarMenu().catch(function (e) {
-      if (!menu) document.getElementById('contenido').innerHTML = '<div class="cargando">No se pudo cargar el menú.<br><br><button class="boton sec" onclick="location.reload()">Probar de nuevo</button></div>';
+      if (!menu && yo.registrado) document.getElementById('contenido').innerHTML = '<div class="cargando">No se pudo cargar el menú.<br><br><button class="boton sec" onclick="location.reload()">Probar de nuevo</button></div>';
       avisar(e.message, true);
     });
   }
@@ -217,9 +314,9 @@
     var primera = !yo.registrado;
     pasos(primera ? 1 : 0);
     if (!borrador) borrador = { nombre: yo.nombre, celular: yo.celular, acepta: yo.acepta, restricciones: yo.restricciones.slice(), detalle: yo.detalle };
-    pie(primera ? '<button class="boton" id="btnSeguir" onclick="seguirDatos()">Seguir</button>'
-                : '<button class="boton sec atras" onclick="cancelarDatos()">Volver</button><button class="boton" id="btnSeguir" onclick="guardarMisDatos()">Guardar</button>');
-    var h = '<div class="explica">' + (primera ? '¡Bienvenido! Anotate con tu nombre y tu celular. <b>Se hace una sola vez</b>: después entrás directo a elegir.' : 'Tus datos. Cambiá lo que necesites y tocá <b>Guardar</b>.') + '</div>';
+    barra(primera ? '<button class="boton" id="btnSeguir" onclick="seguirDatos()">Seguir</button>'
+                  : '<button class="boton" id="btnSeguir" onclick="guardarMisDatos()">Guardar mis datos</button>', !primera);
+    var h = '<div class="explica">' + (primera ? '¡Bienvenido! Anotate con tu nombre y tu celular. <b>Se hace una sola vez</b>: después entrás directo.' : 'Tus datos. Cambiá lo que necesites y tocá <b>Guardar mis datos</b>.') + '</div>';
     h += '<div class="caja"><label class="campo" for="nombre">Tu nombre y apellido</label><input type="text" id="nombre" autocomplete="name" value="' + esc(borrador.nombre) + '" placeholder="Ej.: María Pérez" oninput="borrador.nombre=this.value">' +
       '<label class="campo" for="celular">Tu celular</label><input type="tel" id="celular" inputmode="numeric" autocomplete="tel" value="' + esc(borrador.celular) + '" placeholder="Ej.: 099 123 456" oninput="borrador.celular=this.value">' +
       marca('acepta', borrador.acepta, 'Quiero recibir el menú del día por WhatsApp', 'Te llega a este celular. Te podés dar de baja cuando quieras desde Mis datos.') + '</div>';
@@ -263,14 +360,14 @@
 
   function pantallaRestricciones() {
     pasos(2);
-    pie('<button class="boton sec atras" onclick="vista=\'datos\';dibujar()">Atrás</button><button class="boton" id="btnSeguir" onclick="terminarRegistro()">Listo, ver el menú</button>');
+    barra('<button class="boton sec" onclick="vista=\'datos\';dibujar()">Atrás</button><button class="boton" id="btnSeguir" onclick="terminarRegistro()">Listo, entrar</button>', false);
     return '<div class="explica">¿Tenés alguna restricción con la comida? Marcá todas las que correspondan. Si no tenés ninguna, dejá marcada la primera.</div>' + listaRestricciones();
   }
 
-  function enviarDatos(boton, despues) {
+  function enviarDatos(despues, textoBoton) {
     var v = validarDatos(); if (!v || ocupado) return;
     ocupado = true;
-    var b = document.getElementById(boton); if (b) { b.disabled = true; b.textContent = 'Guardando…'; }
+    var b = document.getElementById('btnSeguir'); if (b) { b.disabled = true; b.textContent = 'Guardando…'; }
     var celularCambio = v.celular !== yo.celular;
     llamar('registrarComensal', [{ nombre: v.nombre, celular: v.celular, acepta: borrador.acepta, restricciones: borrador.restricciones, detalle: borrador.detalle }]).then(function () {
       ocupado = false;
@@ -278,113 +375,225 @@
       yo.detalle = borrador.restricciones.some(function (r) { return PIDEN_DETALLE.indexOf(r) > -1; }) ? String(borrador.detalle).trim() : '';
       yo.registrado = true; guardarYo(); borrador = null;
       if (celularCambio) { elecciones = {}; guardarElecciones(); }
-      vista = 'semana'; pasos(0); dibujar();
+      vista = 'inicio'; pasos(0); dibujar();
       despues();
       cargarMenu().catch(function () {});
     }, function (e) {
-      ocupado = false; if (b) { b.disabled = false; b.textContent = boton === 'btnSeguir' && vista === 'restricciones' ? 'Listo, ver el menú' : 'Guardar'; }
+      ocupado = false; if (b) { b.disabled = false; b.textContent = textoBoton; }
       avisar(e.message, true);
     });
   }
-  function terminarRegistro() { enviarDatos('btnSeguir', function () { avisar('¡Listo, ' + yo.nombre.split(' ')[0] + '! Ya podés elegir tu comida.'); }); }
-  function guardarMisDatos() { enviarDatos('btnSeguir', function () { avisar('Tus datos quedaron guardados.'); }); }
-  function cancelarDatos() { borrador = null; vista = 'semana'; dibujar(); }
-  function abrirMisDatos() { borrador = null; vista = 'datos'; dibujar(); }
+  function terminarRegistro() { enviarDatos(function () { avisar('¡Listo, ' + primerNombre() + '! Ya podés elegir tu comida.'); }, 'Listo, entrar'); }
+  function guardarMisDatos() { enviarDatos(function () { avisar('Tus datos quedaron guardados.'); }, 'Guardar mis datos'); }
 
-  // ---------- Mi semana ----------
+  // ---------- Ayudas del menú ----------
   function abiertos() { return (menu ? menu.dias : []).filter(function (d) { return !d.cerrado; }); }
+  function elegido(d) { var e = elecciones[d.fecha]; return e && e.plato ? e : null; }
+  function postresDe(d) { return d.postres && d.postres.length ? d.postres : (d.postre ? [d.postre] : []); }
+  function diaPorFecha(f) { return (menu ? menu.dias : []).filter(function (d) { return d.fecha === f; })[0]; }
+  function nombrePlato(d, plato) { return plato === 'Vegetariano' ? d.vegetariano : d.comun; }
+  function nombreDia(d) { return d.dia + ' ' + d.fecha.slice(0, 5); }
 
-  function pantallaSemana() {
-    pasos(0); pie(null);
+  // ---------- Inicio ----------
+  function pantallaInicio() {
+    pasos(0); barra('', true);
     if (!menu) return '<div class="cargando">Cargando el menú…</div>';
-    var celiaco = yo.restricciones.indexOf('Celíaco (sin TACC)') > -1, vegano = yo.restricciones.indexOf('Vegano') > -1;
-    var ab = abiertos(), hechos = ab.filter(function (d) { return elecciones[d.fecha] && elecciones[d.fecha].plato; }).length;
-    var h = '<div class="caja saludo"><div>Hola, <b>' + esc(yo.nombre.split(' ')[0]) + '</b>' + (yo.restricciones.length ? '<div class="chico">' + esc(yo.restricciones.join(', ')) + '</div>' : '') + '</div><button class="boton-chico" onclick="abrirMisDatos()">Mis datos</button></div>';
+    var ab = abiertos(), hechos = ab.filter(elegido).length, prox = ab[0] || menu.dias[menu.dias.length - 1];
+    var fotos = prox ? [foto(prox.comun), foto(prox.vegetariano), foto(postresDe(prox)[0] || '', true)] : ['fotos/plato.jpg', 'fotos/plato.jpg', 'fotos/postre.jpg'];
+    var h = '<div class="portada"><div class="fotos">' + fotos.map(function (f) { return '<img src="' + f + '" alt="">'; }).join('') + '</div>' +
+      '<div class="texto"><div class="hola">Hola, ' + esc(primerNombre()) + '</div><div class="prox">' + (prox ? (ab.length ? 'Lo próximo: ' + esc(nombreDia(prox)) : 'Esta semana ya cerró') : 'Todavía no hay menú cargado') + '</div></div></div>';
     if (ab.length) {
       h += '<div class="progreso"><b>' + (hechos === ab.length ? '¡Tu semana está completa!' : 'Elegiste ' + hechos + ' de ' + ab.length + ' días') + '</b>' +
-        '<div style="font-size:14px;color:#5f6368;margin-top:2px">Tocá el plato y el postre de cada día. Se guarda solo. Podés cambiar hasta las ' + esc(menu.hora) + ' del día anterior.</div>' +
         '<div class="barra"><div style="width:' + Math.round(hechos / ab.length * 100) + '%"></div></div></div>';
     }
-    if (vegano) h += '<div class="alerta">Marcaste que sos vegano: elegí el plato vegetariano y la cocina lo prepara sin huevo ni lácteos.</div>';
-    if (!menu.dias.length) return h + '<div class="caja">Todavía no está cargado el menú de esta semana. Volvé a entrar más tarde.</div>';
-    menu.dias.forEach(function (d, i) {
-      var e = elecciones[d.fecha] || {}, postres = d.postres && d.postres.length ? d.postres : (d.postre ? [d.postre] : []);
-      var postreElegido = e.postre || postresPendientes[d.fecha] || '';
-      var estado = d.cerrado ? '<span class="estado cerrado">Cerrado</span>' : guardando[d.fecha] ? '<span class="estado guardando">Guardando…</span>' : e.plato ? '<span class="estado ok">Elegido ✓</span>' : '<span class="estado falta">Falta elegir</span>';
-      h += '<div class="dia" id="dia' + i + '"><div class="cab"><h2>' + esc(d.dia) + ' ' + esc(d.fecha.slice(0, 5)) + '</h2>' + estado + '</div>';
-      if (d.cerrado) {
-        var plato = e.plato || 'Común', nom = plato === 'Común' ? d.comun : d.vegetariano, pos = e.postre || postres[0] || '';
-        h += '<div class="hasta">' + (e.plato ? 'Esto es lo que te llega.' : 'No elegiste: te toca el plato común.') + '</div>';
-        h += '<div class="cerrado-txt"><img src="' + foto(nom) + '" alt=""><div><b>' + esc(plato === 'Común' ? 'Plato común' : 'Plato vegetariano') + '</b><br>' + esc(nom) + '</div></div>';
-        if (pos) h += '<div class="cerrado-txt"><img src="' + foto(pos, true) + '" alt=""><div><b>Postre</b><br>' + esc(pos) + '</div></div>';
-        h += '</div>';
-        return;
-      }
-      h += '<div class="hasta">Podés elegir hasta el ' + esc(d.cierra) + '</div><div class="titulo-grupo">Plato</div>';
-      h += botonPlato(i, 'Común', d.comun, celiaco ? d.sinTacc : '', e.plato === 'Común');
-      h += botonPlato(i, 'Vegetariano', d.vegetariano, celiaco ? d.sinTacc : '', e.plato === 'Vegetariano');
-      if (postres.length) {
-        h += '<div class="titulo-grupo">Postre</div><div class="postres">';
-        postres.forEach(function (p, j) {
-          h += '<button class="postre' + (postreElegido === p ? ' elegido' : '') + '" onclick="elegirPostre(' + i + ',' + j + ')"><img src="' + foto(p, true) + '" alt="" loading="lazy">' + esc(p) + '</button>';
-        });
-        h += '</div>';
-      }
-      h += '</div>';
-    });
+    h += botonGrande('elegir', 'Elegí tu menú', hechos < ab.length ? 'Plato y postre, día por día' : 'Podés cambiar lo que elegiste', true);
+    h += botonGrande('pedido', 'Mi pedido', 'Lo que te llega cada día');
+    h += botonGrande('opinion', 'Dejanos tu opinión', 'Contanos qué te pareció');
+    return h;
+  }
+  function botonGrande(v, t, s, prin) {
+    return '<button class="grande' + (prin ? ' prin' : '') + '" onclick="ir(\'' + v + '\')"><span class="ic">' + svg(v) + '</span><span>' + esc(t) + '<small>' + esc(s) + '</small></span><span class="flecha-d">›</span></button>';
+  }
+
+  // ---------- Elegir: día por día, primero el plato y después el postre ----------
+  function empezarEleccion(fecha) {
+    var ab = abiertos();
+    var d = (fecha && diaPorFecha(fecha)) || ab.filter(function (x) { return !elegido(x); })[0] || ab[0];
+    paso = { fecha: d ? d.fecha : null, etapa: 'plato' };
+  }
+
+  function pantallaElegir() {
+    pasos(0);
+    if (!menu) { barra('', true); return '<div class="cargando">Cargando el menú…</div>'; }
+    var ab = abiertos();
+    if (!ab.length) {
+      barra('<button class="boton" onclick="ir(\'pedido\')">Ver mi pedido</button>', true);
+      return '<div class="caja">Por ahora no hay días abiertos para elegir. ' + (menu.dias.length ? 'En <b>Mi pedido</b> ves lo que te llega.' : 'Todavía no está cargado el menú de la semana.') + '</div>';
+    }
+    var d = diaPorFecha(paso.fecha);
+    if (!d || d.cerrado) { empezarEleccion(); d = diaPorFecha(paso.fecha); }
+    var pos = ab.indexOf(d), e = elecciones[d.fecha] || {}, ultimo = pos === ab.length - 1, postres = postresDe(d);
+    var h = '<div class="chips">' + ab.map(function (x) {
+      return '<button class="' + (x === d ? 'activa' : elegido(x) ? 'ok' : '') + '" onclick="irADia(\'' + x.fecha + '\')">' + (elegido(x) && x !== d ? '✓ ' : '') + esc(x.dia.slice(0, 3)) + ' ' + esc(x.fecha.slice(0, 5)) + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="cab-dia"><h2>' + esc(d.dia) + ' ' + esc(d.fecha.slice(0, 5)) + '</h2>' + (guardando[d.fecha] ? '<span class="guardando-txt">Guardando…</span>' : '<span class="n">Día ' + (pos + 1) + ' de ' + ab.length + '</span>') + '</div>';
+    h += '<div class="hasta">Podés elegir o cambiar hasta el ' + esc(d.cierra) + '</div>';
+    h += '<div class="etapas"><button class="' + (paso.etapa === 'plato' ? 'activa' : e.plato ? 'hecha' : '') + '" onclick="etapa(\'plato\')">1. Plato' + (e.plato && paso.etapa !== 'plato' ? ' ✓' : '') + '</button>' +
+      '<button class="' + (paso.etapa === 'postre' ? 'activa' : '') + '" onclick="etapa(\'postre\')"' + (postres.length ? '' : ' disabled') + '>2. Postre</button></div>';
+    if (yo.restricciones.indexOf('Vegano') > -1 && paso.etapa === 'plato') h += '<div class="alerta">Marcaste que sos vegano: elegí el plato vegetariano y la cocina lo prepara sin huevo ni lácteos.</div>';
+    if (paso.etapa === 'plato') {
+      h += tarjetaPlato(d, 'Común', e.plato === 'Común') + tarjetaPlato(d, 'Vegetariano', e.plato === 'Vegetariano');
+      barra('<button class="boton sec" onclick="terminar()">Terminar</button><button class="boton" onclick="etapa(\'postre\')"' + (e.plato ? '' : ' disabled') + '>' + (postres.length ? 'Elegir postre ›' : (ultimo ? 'Terminar' : 'Siguiente día ›')) + '</button>', true);
+    } else {
+      var postreActual = e.postre || postres[0];
+      postres.forEach(function (p, j) {
+        h += '<div class="tarjeta chica' + (postreActual === p ? ' elegida' : '') + '" role="button" onclick="elegirPostre(' + j + ')"><img class="foto" src="' + foto(p, true) + '" alt="" loading="lazy">' +
+          '<div class="cuerpo"><div class="tipo p">Postre ' + (j + 1) + '</div><div class="nom">' + esc(p) + '</div>' + (j === 0 && !e.postre ? '<div class="ing">Si no elegís, te llega este.</div>' : '') + '</div><span class="marca-ok">✓</span></div>';
+      });
+      if (yo.restricciones.indexOf('Diabetes (sin azúcar)') > -1) h += '<div class="alerta">Tu postre va sin azúcar agregada.</div>';
+      barra(ultimo ? '<button class="boton" onclick="terminar()">Terminar ✓</button>'
+                   : '<button class="boton sec" onclick="terminar()">Terminar</button><button class="boton" onclick="siguienteDia()">Siguiente día ›</button>', true);
+    }
     return h;
   }
 
-  function botonPlato(i, plato, nombre, notaSinTacc, elegido) {
-    return '<button class="plato' + (elegido ? ' elegido' : '') + '" onclick="elegirPlato(' + i + ',\'' + plato + '\')"><img src="' + foto(nombre) + '" alt="" loading="lazy"><div><div class="tipo ' + (plato === 'Común' ? 'c' : 'v') + '">' + (plato === 'Común' ? 'Plato común' : 'Plato vegetariano') + '</div>' + esc(nombre) +
-      (notaSinTacc ? '<div class="nota">Sin TACC: ' + esc(notaSinTacc) + '</div>' : '') + '</div></button>';
+  function tarjetaPlato(d, plato, sel) {
+    var nom = nombrePlato(d, plato), ing = plato === 'Vegetariano' ? d.ingVegetariano : d.ingComun;
+    return '<div class="tarjeta' + (sel ? ' elegida' : '') + '" role="button" onclick="elegirPlato(\'' + plato + '\')"><img class="foto" src="' + foto(nom) + '" alt="" loading="lazy">' +
+      '<button class="info" onclick="event.stopPropagation();verInfo(\'' + plato + '\')">+ info</button><span class="marca-ok">✓</span>' +
+      '<div class="cuerpo"><div class="tipo ' + (plato === 'Común' ? 'c' : 'v') + '">' + (plato === 'Común' ? 'Plato común' : 'Plato vegetariano') + '</div><div class="nom">' + esc(nom) + '</div>' +
+      (ing ? '<div class="ing">' + esc(ing) + '</div>' : '') + (celiaco() && d.sinTacc ? '<div class="nota">Para vos, sin TACC: ' + esc(d.sinTacc) + '</div>' : '') + '</div></div>';
   }
 
-  function elegirPlato(i, plato) {
-    var d = menu.dias[i]; if (d.cerrado) return;
+  function verInfo(plato) {
+    var d = diaPorFecha(paso.fecha); if (!d) return;
+    var nom = nombrePlato(d, plato), ing = plato === 'Vegetariano' ? d.ingVegetariano : d.ingComun;
+    var et = plato === 'Vegetariano' ? '<span class="v">Vegetariano</span>' : '<span>Plato común</span>';
+    if (d.sinTacc) et += '<span class="v">Tiene versión sin TACC</span>';
+    var h = '<img class="foto-info" src="' + foto(nom) + '" alt=""><h3>' + esc(nom) + '</h3><div class="etiquetas">' + et + '</div>' +
+      '<div class="titulo-grupo">Ingredientes</div><div style="font-size:16px;line-height:1.5;margin-bottom:12px">' + esc(ing || 'La cocina todavía no cargó los ingredientes de este plato.') + '</div>';
+    if (d.sinTacc) h += '<div class="titulo-grupo">Para celíacos</div><div style="font-size:16px;line-height:1.5;margin-bottom:12px">' + esc(d.sinTacc) + '</div>';
+    if (yo.restricciones.indexOf('Vegano') > -1 && plato === 'Vegetariano') h += '<div class="alerta">Para vos se prepara sin huevo ni lácteos.</div>';
+    guia(h, false, '<button class="boton" onclick="cerrarGuia();elegirPlato(\'' + plato + '\')">Elegir este plato</button><button class="boton sec" style="width:100%" onclick="cerrarGuia()">Cerrar</button>');
+  }
+
+  function irADia(f) { paso = { fecha: f, etapa: 'plato' }; dibujar(); }
+  function etapa(x) {
+    var d = diaPorFecha(paso.fecha), e = elecciones[paso.fecha] || {};
+    if (x === 'postre') {
+      if (!e.plato) { avisar('Primero elegí el plato.'); return; }
+      if (!postresDe(d).length) { var ab = abiertos(); if (ab.indexOf(d) === ab.length - 1) terminar(); else siguienteDia(); return; }
+    }
+    paso.etapa = x; dibujar();
+  }
+  function siguienteDia() {
+    var ab = abiertos(), d = diaPorFecha(paso.fecha), i = ab.indexOf(d);
+    if (i < ab.length - 1) { paso = { fecha: ab[i + 1].fecha, etapa: 'plato' }; dibujar(); } else terminar();
+  }
+  function terminar() { recienTerminado = true; vista = 'pedido'; dibujar(); }
+
+  function elegirPlato(plato) {
+    var d = diaPorFecha(paso.fecha); if (!d || d.cerrado) return;
     var antes = elecciones[d.fecha] ? { plato: elecciones[d.fecha].plato, postre: elecciones[d.fecha].postre } : null;
-    var postres = d.postres && d.postres.length ? d.postres : [];
-    var postre = (antes && antes.postre) || postresPendientes[d.fecha] || postres[0] || '';
-    elecciones[d.fecha] = { plato: plato, postre: postre };
-    if (!postresPendientes[d.fecha] && !(antes && antes.postre) && postres.length > 1) avisar('Ahora elegí tu postre.');
+    var postres = postresDe(d);
+    elecciones[d.fecha] = { plato: plato, postre: (antes && antes.postre) || postres[0] || '' };
     guardarDia(d, antes);
   }
 
-  function elegirPostre(i, j) {
-    var d = menu.dias[i]; if (d.cerrado) return;
-    var p = d.postres[j], antes = elecciones[d.fecha] ? { plato: elecciones[d.fecha].plato, postre: elecciones[d.fecha].postre } : null;
-    if (!antes || !antes.plato) { postresPendientes[d.fecha] = p; avisar('Ahora elegí el plato de ese día.'); dibujar(true); return; }
-    elecciones[d.fecha] = { plato: antes.plato, postre: p };
+  function elegirPostre(j) {
+    var d = diaPorFecha(paso.fecha); if (!d || d.cerrado) return;
+    var antes = elecciones[d.fecha] ? { plato: elecciones[d.fecha].plato, postre: elecciones[d.fecha].postre } : null;
+    if (!antes || !antes.plato) { paso.etapa = 'plato'; dibujar(); avisar('Primero elegí el plato.'); return; }
+    elecciones[d.fecha] = { plato: antes.plato, postre: postresDe(d)[j] };
     guardarDia(d, antes);
   }
 
   function guardarDia(d, antes) {
-    guardando[d.fecha] = true; delete postresPendientes[d.fecha]; guardarElecciones(); dibujar(true);
+    guardando[d.fecha] = (guardando[d.fecha] || 0) + 1; guardarElecciones(); dibujar(true);
     var e = elecciones[d.fecha];
     llamar('guardarSemana', [{ nombre: yo.nombre, celular: yo.celular, restricciones: yo.restricciones, detalle: yo.detalle, elecciones: [{ fecha: d.fecha, plato: e.plato, postre: e.postre }] }]).then(function (r) {
-      delete guardando[d.fecha];
+      if (!--guardando[d.fecha]) delete guardando[d.fecha];
       var g = r && r.guardados && r.guardados[0];
-      if (g) elecciones[d.fecha] = { plato: g.plato, postre: g.postre };
+      if (g && !guardando[d.fecha]) elecciones[d.fecha] = { plato: g.plato, postre: g.postre };
       guardarElecciones(); dibujar(true);
     }, function (err) {
-      delete guardando[d.fecha];
+      if (!--guardando[d.fecha]) delete guardando[d.fecha];
       if (antes) elecciones[d.fecha] = antes; else delete elecciones[d.fecha];
       guardarElecciones(); dibujar(true);
       avisar(err.message, true);
     });
   }
 
+  // ---------- Mi pedido ----------
+  function pantallaPedido() {
+    pasos(0);
+    if (!menu) { barra('', true); return '<div class="cargando">Cargando el menú…</div>'; }
+    var ab = abiertos(), faltan = ab.filter(function (d) { return !elegido(d); }), enCurso = Object.keys(guardando).length > 0;
+    var h = '';
+    if (ab.length && !faltan.length) {
+      h += '<div class="listo"><div class="check">✓</div><b>' + (recienTerminado ? '¡Listo, ' + esc(primerNombre()) + '!' : '¡Tu semana está completa!') + '</b>' +
+        (enCurso ? 'Guardando lo último…' : 'Tu pedido quedó confirmado. Tocá un día si querés cambiar algo.') + '</div>';
+      barra('', true);
+    } else if (faltan.length) {
+      h += '<div class="falta"><b>Te ' + (faltan.length === 1 ? 'falta 1 día' : 'faltan ' + faltan.length + ' días') + '.</b> Si no elegís, te llega el plato común con el primer postre.</div>';
+      barra('<button class="boton" onclick="elegirFalta()">Elegir lo que falta</button>', true);
+    } else barra('', true);
+    if (!menu.dias.length) return h + '<div class="caja">Todavía no está cargado el menú de esta semana.</div>';
+    menu.dias.forEach(function (d) {
+      var e = elegido(d), postres = postresDe(d);
+      var plato = e ? e.plato : (d.cerrado ? 'Común' : ''), postre = e ? (e.postre || postres[0]) : (d.cerrado ? postres[0] : '');
+      var estado = d.cerrado ? '<span class="estado cerrado">Cerrado</span>' : guardando[d.fecha] ? '<span class="guardando-txt">Guardando…</span>' : e ? '<span class="estado ok">Confirmado ✓</span>' : '<span class="estado falta">Falta elegir</span>';
+      h += '<button class="dia-res" ' + (d.cerrado ? 'disabled' : 'onclick="cambiarDia(\'' + d.fecha + '\')"') + '><div class="cab"><b>' + esc(nombreDia(d)) + '</b>' + estado + '</div>';
+      if (plato) {
+        var nom = nombrePlato(d, plato);
+        h += '<div class="par"><div class="item"><img src="' + foto(nom) + '" alt="" loading="lazy"><div><small>' + (plato === 'Común' ? 'Plato común' : 'Vegetariano') + '</small>' + esc(nom) + '</div></div>' +
+          (postre ? '<div class="item"><img src="' + foto(postre, true) + '" alt="" loading="lazy"><div><small>Postre</small>' + esc(postre) + '</div></div>' : '') + '</div>';
+        if (d.cerrado && !e) h += '<div class="vacio" style="margin-top:6px;font-size:13px">No elegiste: te llega el plato común.</div>';
+      } else h += '<div class="vacio">Tocá acá para elegir. Tenés hasta el ' + esc(d.cierra) + '.</div>';
+      h += '</button>';
+    });
+    return h;
+  }
+  function cambiarDia(f) { empezarEleccion(f); recienTerminado = false; vista = 'elegir'; dibujar(); }
+  function elegirFalta() { empezarEleccion(); vista = 'elegir'; dibujar(); }
+
+  // ---------- Opinión ----------
+  function pantallaOpinion() {
+    pasos(0);
+    barra('<button class="boton" id="btnOpinion" onclick="enviarOpinion()">Enviar</button>', true);
+    var h = '<div class="explica">Contanos qué te pareció. Lo lee la gente de la cocina y nos sirve para mejorar.</div>';
+    h += '<div class="titulo-grupo">¿Sobre qué es?</div><div class="temas">' + TEMAS.map(function (t, i) { return '<button class="' + (opinion.tema === t ? 'activa' : '') + '" onclick="opinion.tema=TEMAS[' + i + '];dibujar(true)">' + esc(t) + '</button>'; }).join('') + '</div>';
+    h += '<div class="caja"><label class="campo" for="texto">Tu comentario, sugerencia o reclamo</label><textarea id="texto" rows="5" maxlength="600" placeholder="Ej.: el pastel de carne estaba buenísimo, pero llegó un poco frío." oninput="opinion.texto=this.value">' + esc(opinion.texto) + '</textarea>' +
+      '<div style="font-size:14px;color:#5f6368">Va con tu nombre, así te podemos responder si hace falta.</div></div>';
+    return h;
+  }
+  function enviarOpinion() {
+    if (ocupado) return;
+    if (!opinion.tema) { avisar('Elegí sobre qué es tu comentario.', true); return; }
+    if (String(opinion.texto).replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]/g, '').length < 3) { avisar('Escribí tu comentario antes de enviar.', true); return; }
+    ocupado = true;
+    var b = document.getElementById('btnOpinion'); if (b) { b.disabled = true; b.textContent = 'Enviando…'; }
+    llamar('guardarOpinion', [{ nombre: yo.nombre, celular: yo.celular, tema: opinion.tema, texto: opinion.texto }]).then(function () {
+      ocupado = false; opinion = { tema: '', texto: '' };
+      vista = 'inicio'; dibujar();
+      guia('<div class="gracias"><div class="check">✓</div><h3>Tu opinión nos importa</h3><div style="color:#5f6368;font-size:16px;line-height:1.45;margin-bottom:16px">Recibimos tu comentario. ¡Muchas gracias, ' + esc(primerNombre()) + '!</div></div>', false);
+    }, function (e) {
+      ocupado = false; if (b) { b.disabled = false; b.textContent = 'Enviar'; }
+      avisar(e.message, true);
+    });
+  }
+
   // ---------- Instalar la app en el celular ----------
-  var pedidoInstalar = null;
+  var pedidoInstalar = null, instalarOculto = false, mostrarSiempre = true;
   var instalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   var esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  function ocultarInstalar() { document.getElementById('instalar').style.display = 'none'; }
-  function mostrarInstalar() { if (!instalada) document.getElementById('instalar').style.display = 'flex'; }
+  function ocultarInstalar() { instalarOculto = true; document.getElementById('instalar').style.display = 'none'; }
   function cerrarGuia() { document.getElementById('guia').classList.remove('visible'); document.getElementById('guiaFlecha').style.display = 'none'; }
-  function guia(html, flecha) {
-    document.getElementById('guiaHoja').innerHTML = html + '<button class="boton" onclick="cerrarGuia()">Entendido</button>';
+  function guia(html, flecha, botones) {
+    document.getElementById('guiaHoja').innerHTML = html + (botones || '<button class="boton" onclick="cerrarGuia()">Entendido</button>');
     document.getElementById('guiaFlecha').style.display = flecha ? 'block' : 'none';
     document.getElementById('guiaHoja').style.paddingBottom = flecha ? 'calc(64px + env(safe-area-inset-bottom))' : '';
+    document.getElementById('guiaHoja').scrollTop = 0;
     document.getElementById('guia').classList.add('visible');
   }
   function instalarApp() {
@@ -407,10 +616,9 @@
       '<ol><li>Tocá el menú <b>⋮</b> arriba a la derecha.</li><li>Elegí <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li></ol>' +
       '<div style="font-size:14px;color:#5f6368;margin-bottom:12px">Funciona mejor en Chrome. Si la abriste desde WhatsApp, tocá los tres puntos y elegí <b>Abrir en Chrome</b>.</div>', false);
   }
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedidoInstalar = e; mostrarInstalar(); });
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedidoInstalar = e; if (vista !== 'cargando') dibujar(true); });
   window.addEventListener('appinstalled', function () { instalada = true; ocultarInstalar(); });
   document.getElementById('instalarBtn').onclick = instalarApp;
-  mostrarInstalar();
   if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
 
   iniciar();
