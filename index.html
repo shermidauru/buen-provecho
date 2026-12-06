@@ -326,6 +326,7 @@
   function guia(html, flecha) {
     document.getElementById('guiaHoja').innerHTML = html + '<button class="boton" onclick="cerrarGuia()">Entendido</button>';
     document.getElementById('guiaFlecha').style.display = flecha ? 'block' : 'none';
+    document.getElementById('guiaHoja').style.paddingBottom = flecha ? 'calc(64px + env(safe-area-inset-bottom))' : '';
     document.getElementById('guia').classList.add('visible');
   }
   function instalarApp() {
