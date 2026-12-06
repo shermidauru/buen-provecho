@@ -462,17 +462,17 @@
     return '<div class="tarjeta' + (sel ? ' elegida' : '') + '" role="button" onclick="elegirPlato(\'' + plato + '\')"><img class="foto" src="' + foto(nom) + '" alt="" loading="lazy">' +
       '<button class="info" onclick="event.stopPropagation();verInfo(\'' + plato + '\')">+ info</button><span class="marca-ok">✓</span>' +
       '<div class="cuerpo"><div class="tipo ' + (plato === 'Común' ? 'c' : 'v') + '">' + (plato === 'Común' ? 'Plato común' : 'Plato vegetariano') + '</div><div class="nom">' + esc(nom) + '</div>' +
-      (ing ? '<div class="ing">' + esc(ing) + '</div>' : '') + (celiaco() && d.sinTacc ? '<div class="nota">Para vos, sin TACC: ' + esc(d.sinTacc) + '</div>' : '') + '</div></div>';
+      (ing ? '<div class="ing">' + esc(ing) + '</div>' : '') + (celiaco() && d.sinTacc ? '<div class="nota">Sin TACC ese día: ' + esc(d.sinTacc) + '</div>' : '') + '</div></div>';
   }
 
   function verInfo(plato) {
     var d = diaPorFecha(paso.fecha); if (!d) return;
     var nom = nombrePlato(d, plato), ing = plato === 'Vegetariano' ? d.ingVegetariano : d.ingComun;
     var et = plato === 'Vegetariano' ? '<span class="v">Vegetariano</span>' : '<span>Plato común</span>';
-    if (d.sinTacc) et += '<span class="v">Tiene versión sin TACC</span>';
+    if (d.sinTacc) et += '<span class="v">Hay opción sin TACC</span>';
     var h = '<img class="foto-info" src="' + foto(nom) + '" alt=""><h3>' + esc(nom) + '</h3><div class="etiquetas">' + et + '</div>' +
       '<div class="titulo-grupo">Ingredientes</div><div style="font-size:16px;line-height:1.5;margin-bottom:12px">' + esc(ing || 'La cocina todavía no cargó los ingredientes de este plato.') + '</div>';
-    if (d.sinTacc) h += '<div class="titulo-grupo">Para celíacos</div><div style="font-size:16px;line-height:1.5;margin-bottom:12px">' + esc(d.sinTacc) + '</div>';
+    if (d.sinTacc) h += '<div class="titulo-grupo">Cómo se adapta para celíacos ese día</div><div style="font-size:16px;line-height:1.5;margin-bottom:12px">' + esc(d.sinTacc) + '</div>';
     if (yo.restricciones.indexOf('Vegano') > -1 && plato === 'Vegetariano') h += '<div class="alerta">Para vos se prepara sin huevo ni lácteos.</div>';
     guia(h, false, '<button class="boton" onclick="cerrarGuia();elegirPlato(\'' + plato + '\')">Elegir este plato</button><button class="boton sec" style="width:100%" onclick="cerrarGuia()">Cerrar</button>');
   }
