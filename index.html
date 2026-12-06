@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Buen Provecho</title>
+<meta name="description" content="Elegí tu vianda de cada día: plato común o vegetariano, con tus restricciones.">
+<meta name="theme-color" content="#5a2e14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Buen Provecho">
+<style>
+  :root { --tinta:#1f2328; --gris:#5f6368; --linea:#e3e5e8; --fondo:#f4f6f8; --verde:#188038; --verdeclaro:#e6f4ea; --naranja:#b06000; --naranjaclaro:#fef7e0; --azul:#1a73e8; --azulclaro:#e8f0fe; --rojo:#c5221f; --rojoclaro:#fce8e6; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--tinta); background:var(--fondo); font-size:17px; padding-bottom:110px; }
+  header { background:#fff; border-bottom:1px solid var(--linea); padding:calc(14px + env(safe-area-inset-top)) 16px 12px; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:21px; margin:0; }
+  .pasos { display:flex; gap:6px; margin-top:10px; }
+  .pasos span { flex:1; height:6px; border-radius:3px; background:#e3e5e8; }
+  .pasos span.hecho { background:var(--verde); }
+  .pasos-txt { font-size:13px; color:var(--gris); margin-top:6px; }
+  main { padding:14px; max-width:620px; margin:0 auto; }
+  .explica { background:var(--azulclaro); color:#174ea6; border-radius:12px; padding:12px 14px; font-size:16px; line-height:1.45; margin-bottom:14px; }
+  .caja { background:#fff; border:1px solid var(--linea); border-radius:14px; padding:16px; margin-bottom:14px; }
+  label.campo { display:block; font-weight:600; margin:4px 0 6px; }
+  label.campo small { display:block; font-weight:400; color:var(--gris); font-size:14px; margin-top:2px; }
+  input[type=text], input[type=tel], textarea { width:100%; font-size:19px; padding:13px; border:2px solid #c7cbd1; border-radius:12px; margin-bottom:14px; font-family:inherit; }
+  input:focus, textarea:focus { outline:none; border-color:var(--azul); }
+  .boton { display:block; width:100%; border:0; border-radius:14px; padding:16px; font-size:18px; font-weight:700; background:var(--verde); color:#fff; }
+  .boton.sec { background:#fff; color:var(--azul); border:1px solid #c7cbd1; font-weight:600; }
+  .boton:disabled { opacity:.6; }
+  .fijo { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--linea); padding:12px 14px calc(12px + env(safe-area-inset-bottom)); z-index:6; }
+  .fijo .dentro { max-width:620px; margin:0 auto; display:flex; gap:10px; align-items:center; }
+  .fijo .dentro .boton { flex:1; }
+  .fijo .atras { flex:0 0 auto; width:auto; padding:16px 18px; }
+  .marca { display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:#fff; border:2px solid var(--linea); border-radius:14px; padding:14px; margin-bottom:10px; font-size:17px; color:var(--tinta); }
+  .marca .tilde { flex:0 0 28px; height:28px; border-radius:8px; border:2px solid #9aa0a6; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; }
+  .marca.si { border-color:var(--verde); background:var(--verdeclaro); }
+  .marca.si .tilde { background:var(--verde); border-color:var(--verde); }
+  .marca small { display:block; color:var(--gris); font-size:14px; margin-top:2px; }
+  .dia { background:#fff; border:1px solid var(--linea); border-radius:16px; padding:14px; margin-bottom:14px; }
+  .dia h2 { font-size:19px; margin:0; }
+  .dia .hasta { font-size:14px; color:var(--gris); margin:3px 0 12px; }
+  .plato { display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--linea); border-radius:14px; padding:14px; margin-bottom:10px; font-size:17px; color:var(--tinta); position:relative; }
+  .plato .tipo { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
+  .plato .tipo.c { color:var(--naranja); } .plato .tipo.v { color:var(--verde); }
+  .plato .nota { font-size:14px; color:var(--gris); margin-top:6px; }
+  .plato.elegido { border-color:var(--verde); background:var(--verdeclaro); }
+  .plato.elegido::after { content:"Elegido"; position:absolute; top:12px; right:12px; background:var(--verde); color:#fff; font-size:13px; font-weight:700; padding:4px 10px; border-radius:12px; }
+  .postre { font-size:14px; color:var(--gris); }
+  .cerrado { background:#f1f3f4; border-radius:12px; padding:12px; font-size:16px; color:var(--gris); }
+  .aviso { position:fixed; left:12px; right:12px; bottom:96px; background:#323232; color:#fff; padding:14px; border-radius:12px; font-size:16px; display:none; z-index:30; }
+  .aviso.error { background:var(--rojo); }
+  .cargando { text-align:center; color:var(--gris); padding:60px 0; }
+  .listo { text-align:center; padding:10px 0 4px; }
+  .listo .circulo { width:72px; height:72px; border-radius:50%; background:var(--verde); color:#fff; font-size:40px; line-height:72px; margin:0 auto 10px; }
+  .fila { display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid var(--linea); }
+  .fila:last-child { border-bottom:0; }
+  .fila b { text-align:right; }
+  .instalar { display:none; background:#5a2e14; color:#fff; border-radius:14px; padding:14px; margin-bottom:14px; align-items:center; gap:12px; }
+  .instalar img { width:44px; height:44px; border-radius:10px; flex:0 0 44px; }
+  .instalar .txt { flex:1; font-size:15px; line-height:1.35; }
+  .instalar button { border:0; background:#f6d9a3; color:#5a2e14; font-weight:700; font-size:15px; border-radius:10px; padding:10px 12px; }
+  .instalar .cerrar { background:none; color:#f6d9a3; padding:6px; font-size:20px; }
+  .alerta { background:var(--naranjaclaro); color:#7a4100; border-radius:12px; padding:12px 14px; font-size:15px; line-height:1.4; margin-bottom:14px; }
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:10px"><img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:0 0 44px"><div><h1 id="titulo">Buen Provecho</h1><div style="font-size:13px;color:#5f6368">Tu vianda, a tu gusto</div></div></div>
+  <div class="pasos" id="pasos"><span></span><span></span><span></span></div>
+  <div class="pasos-txt" id="pasosTxt"></div>
+</header>
+<main><div class="instalar" id="instalar"><img src="icons/icon-192.png" alt=""><div class="txt" id="instalarTxt"></div><button id="instalarBtn">Instalar</button><button class="cerrar" aria-label="Cerrar" onclick="ocultarInstalar()">×</button></div><div id="contenido"><div class="cargando">Cargando el menú…</div></div></main>
+<div class="fijo" id="fijo" style="display:none"><div class="dentro" id="fijoDentro"></div></div>
+<div class="aviso" id="aviso"></div>
+
+<script>
+  // Conexión con la planilla a través de la app de Apps Script "Viandas - Elegir menú".
+  var API = 'https://script.google.com/macros/s/AKfycbxEbfT58nqphxhUiJmXLrsG_deWi8nASTY1aHImrD05idQtHrjuCc87qgKQ0YZnXMK_/exec';
+  var ACCIONES = ['obtenerMenu', 'registrarComensal', 'guardarSemana'];
+  window.google = { script: { get run() {
+    var ok = null, ko = null, r = {
+      withSuccessHandler: function (f) { ok = f; return r; },
+      withFailureHandler: function (f) { ko = f; return r; }
+    };
+    ACCIONES.forEach(function (nombre) {
+      r[nombre] = function () {
+        var args = Array.prototype.slice.call(arguments);
+        fetch(API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: nombre, args: args }) })
+          .then(function (x) { if (!x.ok) throw new Error('red'); return x.json(); })
+          .then(function (j) { if (j.ok) { if (ok) ok(j.data); } else if (ko) ko(new Error(j.error || 'Hubo un problema. Probá de nuevo.')); })
+          .catch(function (e) { if (ko) ko(new Error(e && e.message && e.message !== 'red' && !/fetch|network|Failed/i.test(e.message) ? e.message : 'No hay conexión. Revisá internet y probá de nuevo.')); });
+      };
+    });
+    return r;
+  } } };
+</script>
+<script>
+  var menu = null, paso = 1, ocupado = false, resultado = null, primeraCarga = true;
+  var yo = { nombre: '', celular: '', restricciones: [], detalle: '', acepta: false, registrado: false };
+  var elecciones = {};
+  var AYUDA_RESTR = {
+    'Celíaco (sin TACC)': 'Tu vianda se prepara aparte y viene rotulada "Sin TACC".',
+    'Vegano': 'Te conviene el plato vegetariano. La cocina lo adapta sin huevo ni lácteos.',
+    'Sin lactosa': 'Se prepara sin leche, manteca ni queso.',
+    'Diabetes (sin azúcar)': 'El postre y las salsas van sin azúcar agregada.',
+    'Bajo en sal': 'Tu vianda va con poca sal.',
+    'Alergia': 'Contanos a qué sos alérgico.',
+    'Otra': 'Contanos cuál es.'
+  };
+
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function guardarLocal() { try { localStorage.setItem('viandas-yo', JSON.stringify(yo)); } catch (e) {} }
+  function leerLocal() { try { var t = localStorage.getItem('viandas-yo'); if (t) { var o = JSON.parse(t); if (o && typeof o === 'object') yo = { nombre: o.nombre || '', celular: o.celular || '', restricciones: Array.isArray(o.restricciones) ? o.restricciones : [], detalle: o.detalle || '', acepta: o.acepta === true, registrado: o.registrado === true }; } } catch (e) {} }
+
+  function avisar(texto, error) {
+    var a = document.getElementById('aviso');
+    a.textContent = texto; a.className = 'aviso' + (error ? ' error' : ''); a.style.display = 'block';
+    clearTimeout(avisar.t); avisar.t = setTimeout(function () { a.style.display = 'none'; }, error ? 7000 : 4000);
+  }
+
+  function cargar() {
+    document.getElementById('contenido').innerHTML = '<div class="cargando">Cargando el menú…</div>';
+    google.script.run.withSuccessHandler(function (d) {
+      menu = d; elecciones = {};
+      Object.keys(d.elegidos || {}).forEach(function (f) { elecciones[f] = d.elegidos[f]; });
+      yo.restricciones = yo.restricciones.filter(function (r) { return d.restricciones.indexOf(r) > -1; });
+      if (primeraCarga && yo.registrado && yo.nombre && yo.celular) paso = 3;
+      primeraCarga = false;
+      dibujar();
+    }).withFailureHandler(function (e) {
+      document.getElementById('contenido').innerHTML = '<div class="cargando">No se pudo cargar el menú.<br><br><button class="boton sec" onclick="cargar()">Probar de nuevo</button></div>';
+      avisar(e && e.message ? e.message : 'Hubo un problema de conexión.', true);
+    }).obtenerMenu(yo.celular);
+  }
+
+  function marcarPasos() {
+    var nombres = ['Paso 1 de 3: tus datos', 'Paso 2 de 3: restricciones', 'Paso 3 de 3: elegí tus platos', 'Listo'];
+    document.querySelectorAll('#pasos span').forEach(function (s, i) { s.className = i < paso ? 'hecho' : ''; });
+    document.getElementById('pasosTxt').textContent = nombres[paso - 1];
+  }
+
+  function pie(html) {
+    var f = document.getElementById('fijo');
+    if (!html) { f.style.display = 'none'; return; }
+    document.getElementById('fijoDentro').innerHTML = html; f.style.display = 'block';
+  }
+
+  function dibujar() {
+    marcarPasos();
+    var h = paso === 1 ? pasoDatos() : paso === 2 ? pasoRestricciones() : paso === 3 ? pasoPlatos() : pasoListo();
+    document.getElementById('contenido').innerHTML = h;
+    window.scrollTo(0, 0);
+  }
+
+  // Paso 1
+  function pasoDatos() {
+    pie('<button class="boton" id="btnSeguir" onclick="seguirDatos()">Seguir</button>');
+    return '<div class="explica">' + (yo.registrado ? 'Revisá tus datos y tocá <b>Seguir</b>.' : '¡Bienvenido a Buen Provecho! Antes de elegir tu comida, anotate con tu nombre y tu celular. Se hace una sola vez.') + '</div>' +
+      '<div class="caja"><label class="campo" for="nombre">Tu nombre y apellido</label><input type="text" id="nombre" autocomplete="name" value="' + esc(yo.nombre) + '" placeholder="Ej.: María Pérez">' +
+      '<label class="campo" for="celular">Tu celular<small>Lo usamos para encontrar tu pedido si querés cambiarlo.</small></label><input type="tel" id="celular" inputmode="numeric" autocomplete="tel" value="' + esc(yo.celular) + '" placeholder="Ej.: 099 123 456">' +
+      '<button type="button" class="marca' + (yo.acepta ? ' si' : '') + '" id="acepta" onclick="tocarAcepta()"><span class="tilde">' + (yo.acepta ? '✓' : '') + '</span><span>Quiero recibir el menú del día por WhatsApp<small>Te llega cada día al celular que pusiste arriba. Te podés dar de baja cuando quieras desde esta misma pantalla.</small></span></button></div>';
+  }
+
+  function tocarAcepta() {
+    yo.nombre = document.getElementById('nombre').value; yo.celular = document.getElementById('celular').value;
+    yo.acepta = !yo.acepta;
+    var b = document.getElementById('acepta');
+    b.className = 'marca' + (yo.acepta ? ' si' : '');
+    b.querySelector('.tilde').textContent = yo.acepta ? '✓' : '';
+  }
+
+  function seguirDatos() {
+    var n = document.getElementById('nombre').value.trim(), c = document.getElementById('celular').value.replace(/\D/g, '');
+    if (n.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '').length < 3) { avisar('Escribí tu nombre y apellido.', true); return; }
+    if (c.length < 8 || c.length > 15) { avisar('Revisá el celular. Tiene que tener entre 8 y 15 números.', true); return; }
+    if (ocupado) return;
+    var cambioCelular = c !== yo.celular || !menu;
+    ocupado = true;
+    var b = document.getElementById('btnSeguir'); b.disabled = true; b.textContent = 'Guardando…';
+    google.script.run.withSuccessHandler(function () {
+      ocupado = false;
+      yo.nombre = n; yo.celular = c; yo.registrado = true; guardarLocal();
+      paso = 2;
+      if (cambioCelular) { cargar(); } else { dibujar(); }
+    }).withFailureHandler(function (e) {
+      ocupado = false; b.disabled = false; b.textContent = 'Seguir';
+      avisar(e && e.message ? e.message : 'No se pudo guardar. Probá de nuevo.', true);
+    }).registrarComensal({ nombre: n, celular: c, acepta: yo.acepta });
+  }
+
+  // Paso 2
+  function pasoRestricciones() {
+    pie('<button class="boton sec atras" onclick="paso=1;dibujar()">Atrás</button><button class="boton" onclick="seguirRestricciones()">Seguir</button>');
+    var ninguna = yo.restricciones.length === 0;
+    var h = '<div class="explica">¿Tenés alguna restricción con la comida? Marcá todas las que correspondan. Si no tenés ninguna, dejá marcada la primera.</div>';
+    h += '<button class="marca' + (ninguna ? ' si' : '') + '" onclick="ningunaRestr()"><span class="tilde">' + (ninguna ? '✓' : '') + '</span><span>No tengo ninguna</span></button>';
+    menu.restricciones.forEach(function (r, i) {
+      var si = yo.restricciones.indexOf(r) > -1;
+      h += '<button class="marca' + (si ? ' si' : '') + '" onclick="tocarRestr(' + i + ')"><span class="tilde">' + (si ? '✓' : '') + '</span><span>' + esc(r) + '<small>' + esc(AYUDA_RESTR[r] || '') + '</small></span></button>';
+    });
+    var pide = yo.restricciones.some(function (r) { return menu.piden.indexOf(r) > -1; });
+    if (pide) h += '<div class="caja"><label class="campo" for="detalle">Contanos el detalle<small>Por ejemplo: alergia al maní, no como cerdo.</small></label><textarea id="detalle" rows="2" maxlength="200" oninput="yo.detalle=this.value">' + esc(yo.detalle) + '</textarea></div>';
+    h += '<div style="font-size:14px;color:#5f6368;line-height:1.4">Si sos vegetariano no hace falta marcar nada: en el próximo paso elegís el plato vegetariano.</div>';
+    return h;
+  }
+
+  function ningunaRestr() { yo.restricciones = []; yo.detalle = ''; dibujar(); }
+  function tocarRestr(i) {
+    var r = menu.restricciones[i], p = yo.restricciones.indexOf(r);
+    if (p > -1) yo.restricciones.splice(p, 1); else yo.restricciones.push(r);
+    var d = document.getElementById('detalle'); if (d) yo.detalle = d.value;
+    dibujar();
+  }
+
+  function seguirRestricciones() {
+    var d = document.getElementById('detalle'); if (d) yo.detalle = d.value.trim();
+    var pide = yo.restricciones.some(function (r) { return menu.piden.indexOf(r) > -1; });
+    if (pide && !yo.detalle) { avisar('Escribí el detalle de tu alergia o restricción.', true); return; }
+    if (!pide) yo.detalle = '';
+    guardarLocal();
+    paso = 3; dibujar();
+  }
+
+  // Paso 3
+  function abiertos() { return menu.dias.filter(function (d) { return !d.cerrado; }); }
+  function contarElegidos() { return abiertos().filter(function (d) { return elecciones[d.fecha]; }).length; }
+
+  function piePlatos() {
+    var n = contarElegidos(), t = abiertos().length;
+    pie('<button class="boton sec atras" onclick="paso=2;dibujar()">Atrás</button><button class="boton" id="btnGuardar" onclick="guardar()"' + (n ? '' : ' disabled') + '>Guardar (' + n + ' de ' + t + ')</button>');
+  }
+
+  function pasoPlatos() {
+    piePlatos();
+    var celiaco = yo.restricciones.indexOf('Celíaco (sin TACC)') > -1, vegano = yo.restricciones.indexOf('Vegano') > -1;
+    var h = '<div class="caja" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px"><span>Hola, <b>' + esc(yo.nombre.split(' ')[0]) + '</b>' + (yo.restricciones.length ? '<br><small style="color:#5f6368">' + esc(yo.restricciones.join(', ')) + '</small>' : '') + '</span><button class="boton sec" style="width:auto;padding:10px 14px;font-size:15px" onclick="paso=1;dibujar()">Mis datos</button></div>';
+    h += '<div class="explica">Tocá el plato que querés cada día. Podés cambiar hasta las <b>' + esc(menu.hora) + ' del día anterior</b>.</div>';
+    if (vegano) h += '<div class="alerta">Marcaste que sos vegano: elegí el plato vegetariano y la cocina lo prepara sin huevo ni lácteos.</div>';
+    if (!menu.dias.length) return h + '<div class="caja">Todavía no está cargado el menú de esta semana. Volvé a entrar más tarde.</div>';
+    menu.dias.forEach(function (d, i) {
+      var e = elecciones[d.fecha];
+      h += '<div class="dia"><h2>' + esc(d.dia) + ' ' + esc(d.fecha.slice(0, 5)) + '</h2>';
+      if (d.cerrado) {
+        h += '<div class="hasta">Ya no se puede cambiar.</div><div class="cerrado">' + (e ? 'Elegiste el plato <b>' + esc(e.toLowerCase()) + '</b>: ' + esc(e === 'Común' ? d.comun : d.vegetariano) : 'No elegiste plato para este día. Te toca el plato común.') + '</div></div>';
+        return;
+      }
+      h += '<div class="hasta">Podés elegir hasta el ' + esc(d.cierra) + '</div>';
+      h += botonPlato(i, 'Común', 'c', d.comun, celiaco ? d.sinTacc : '', e === 'Común');
+      h += botonPlato(i, 'Vegetariano', 'v', d.vegetariano, celiaco ? d.sinTacc : '', e === 'Vegetariano');
+      if (d.postre) h += '<div class="postre">Postre: ' + esc(d.postre) + '</div>';
+      h += '</div>';
+    });
+    h += '<div style="font-size:14px;color:#5f6368;line-height:1.4;margin-bottom:10px">Si un día no elegís nada, te toca el plato común.</div>';
+    return h;
+  }
+
+  function botonPlato(i, plato, clase, nombre, notaSinTacc, elegido) {
+    return '<button class="plato' + (elegido ? ' elegido' : '') + '" onclick="elegir(' + i + ',\'' + plato + '\')"><div class="tipo ' + clase + '">' + (plato === 'Común' ? 'Plato común' : 'Plato vegetariano') + '</div>' + esc(nombre) +
+      (notaSinTacc ? '<div class="nota">Sin TACC: ' + esc(notaSinTacc) + '</div>' : '') + '</button>';
+  }
+
+  function elegir(i, plato) {
+    var d = menu.dias[i];
+    if (d.cerrado) return;
+    elecciones[d.fecha] = plato;
+    var y = window.scrollY; dibujar(); window.scrollTo(0, y);
+  }
+
+  function guardar() {
+    if (ocupado) return;
+    var lista = abiertos().filter(function (d) { return elecciones[d.fecha]; }).map(function (d) { return { fecha: d.fecha, plato: elecciones[d.fecha] }; });
+    if (!lista.length) { avisar('Elegí al menos un plato.', true); return; }
+    ocupado = true;
+    var b = document.getElementById('btnGuardar'); b.disabled = true; b.textContent = 'Guardando…';
+    google.script.run.withSuccessHandler(function (r) {
+      ocupado = false; resultado = r; paso = 4; dibujar();
+    }).withFailureHandler(function (e) {
+      ocupado = false; piePlatos();
+      avisar(e && e.message ? e.message : 'No se pudo guardar. Probá de nuevo.', true);
+    }).guardarSemana({ nombre: yo.nombre, celular: yo.celular, restricciones: yo.restricciones, detalle: yo.detalle, elecciones: lista });
+  }
+
+  // Paso 4
+  function pasoListo() {
+    pie('<button class="boton sec" onclick="paso=3;cargar()">Cambiar algo</button>');
+    var h = '<div class="caja listo"><div class="circulo">✓</div><h2 style="margin:0 0 6px">¡Listo, ' + esc(yo.nombre.split(' ')[0]) + '!</h2><div style="color:#5f6368">Tu pedido quedó guardado.</div></div>';
+    h += '<div class="caja"><h2 style="font-size:18px;margin:0 0 6px">Lo que elegiste</h2>';
+    resultado.guardados.forEach(function (g) { h += '<div class="fila"><span>' + esc(g.dia) + ' ' + esc(g.fecha.slice(0, 5)) + '<br><small style="color:#5f6368">' + esc(g.nombrePlato) + '</small></span><b>' + esc(g.plato) + '</b></div>'; });
+    h += '</div>';
+    if (resultado.restricciones) h += '<div class="caja"><b>Tus restricciones:</b> ' + esc(resultado.restricciones) + (resultado.detalle ? '<br>' + esc(resultado.detalle) : '') + '</div>';
+    h += '<div class="explica">Podés volver a entrar y cambiar tu plato hasta las ' + esc(menu.hora) + ' del día anterior.</div>';
+    return h;
+  }
+
+
+  // Instalar la app en el celular
+  var pedidoInstalar = null;
+  function ocultarInstalar() { document.getElementById('instalar').style.display = 'none'; try { localStorage.setItem('bp-no-instalar', '1'); } catch (e) {} }
+  function mostrarInstalar(texto, conBoton) {
+    try { if (localStorage.getItem('bp-no-instalar')) return; } catch (e) {}
+    document.getElementById('instalarTxt').innerHTML = texto;
+    document.getElementById('instalarBtn').style.display = conBoton ? 'inline-block' : 'none';
+    document.getElementById('instalar').style.display = 'flex';
+  }
+  var instalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); pedidoInstalar = e;
+    mostrarInstalar('<b>Instalá Buen Provecho</b><br>Queda en tu celular como una app más.', true);
+  });
+  document.getElementById('instalarBtn').onclick = function () {
+    if (!pedidoInstalar) return;
+    pedidoInstalar.prompt();
+    pedidoInstalar.userChoice.then(function () { pedidoInstalar = null; document.getElementById('instalar').style.display = 'none'; });
+  };
+  window.addEventListener('appinstalled', function () { document.getElementById('instalar').style.display = 'none'; });
+  if (!instalada && /iphone|ipad|ipod/i.test(navigator.userAgent)) {
+    mostrarInstalar('<b>Instalá Buen Provecho</b><br>Tocá <b>Compartir</b> abajo y después <b>Agregar a pantalla de inicio</b>.', false);
+  }
+  if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+
+  leerLocal();
+  cargar();
+</script>
+</body>
+</html>
