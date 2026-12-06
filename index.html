@@ -195,7 +195,8 @@
   }
 
   function iniciar() {
-    var y = leer('bp-yo'); if (y && typeof y === 'object') { for (var k in yo) if (k in y) yo[k] = y[k]; }
+    var y = leer('bp-yo') || leer('viandas-yo'); // 'viandas-yo' es de la versión anterior: así nadie se tiene que anotar de nuevo
+    if (y && typeof y === 'object') { for (var k in yo) if (k in y) yo[k] = y[k]; guardarYo(); }
     if (!Array.isArray(yo.restricciones)) yo.restricciones = [];
     elecciones = leer('bp-elecciones') || {};
     var m = leer('bp-menu');
