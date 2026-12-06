@@ -66,6 +66,14 @@
   .instalar .txt { flex:1; font-size:15px; line-height:1.35; }
   .instalar button { border:0; background:#f6d9a3; color:#5a2e14; font-weight:700; font-size:15px; border-radius:10px; padding:10px 12px; }
   .instalar .cerrar { background:none; color:#f6d9a3; padding:6px; font-size:20px; }
+  .guia { position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:40; display:none; align-items:flex-end; justify-content:center; }
+  .guia.visible { display:flex; }
+  .guia .hoja { background:#fff; width:100%; max-width:620px; border-radius:18px 18px 0 0; padding:20px 18px calc(24px + env(safe-area-inset-bottom)); }
+  .guia h3 { margin:0 0 6px; font-size:20px; }
+  .guia ol { padding-left:22px; margin:10px 0 16px; font-size:17px; line-height:1.5; }
+  .guia .ico { display:inline-flex; vertical-align:middle; width:26px; height:26px; border:1px solid #c7cbd1; border-radius:6px; align-items:center; justify-content:center; margin:0 2px; }
+  .guia .flecha { text-align:center; font-size:34px; color:#fff; position:fixed; bottom:calc(8px + env(safe-area-inset-bottom)); left:0; right:0; display:none; animation:baja 1s ease-in-out infinite; }
+  @keyframes baja { 0%,100% { transform:translateY(0); } 50% { transform:translateY(8px); } }
   .alerta { background:var(--naranjaclaro); color:#7a4100; border-radius:12px; padding:12px 14px; font-size:15px; line-height:1.4; margin-bottom:14px; }
 </style>
 </head>
@@ -75,9 +83,10 @@
   <div class="pasos" id="pasos"><span></span><span></span><span></span></div>
   <div class="pasos-txt" id="pasosTxt"></div>
 </header>
-<main><div class="instalar" id="instalar"><img src="icons/icon-192.png" alt=""><div class="txt" id="instalarTxt"></div><button id="instalarBtn">Instalar</button><button class="cerrar" aria-label="Cerrar" onclick="ocultarInstalar()">×</button></div><div id="contenido"><div class="cargando">Cargando el menú…</div></div></main>
+<main><div class="instalar" id="instalar"><img src="icons/icon-192.png" alt=""><div class="txt" id="instalarTxt"></div><button id="instalarBtn">Instalar app</button><button class="cerrar" aria-label="Cerrar" onclick="ocultarInstalar()">×</button></div><div id="contenido"><div class="cargando">Cargando el menú…</div></div></main>
 <div class="fijo" id="fijo" style="display:none"><div class="dentro" id="fijoDentro"></div></div>
 <div class="aviso" id="aviso"></div>
+<div class="guia" id="guia" onclick="if(event.target===this)cerrarGuia()"><div class="hoja" id="guiaHoja"></div><div class="flecha" id="guiaFlecha">⬇</div></div>
 
 <script>
   // Conexión con la planilla a través de la app de Apps Script "Viandas - Elegir menú".
@@ -301,27 +310,46 @@
 
   // Instalar la app en el celular
   var pedidoInstalar = null;
-  function ocultarInstalar() { document.getElementById('instalar').style.display = 'none'; try { localStorage.setItem('bp-no-instalar', '1'); } catch (e) {} }
-  function mostrarInstalar(texto, conBoton) {
-    try { if (localStorage.getItem('bp-no-instalar')) return; } catch (e) {}
-    document.getElementById('instalarTxt').innerHTML = texto;
-    document.getElementById('instalarBtn').style.display = conBoton ? 'inline-block' : 'none';
+  var instalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function ocultarInstalar() { document.getElementById('instalar').style.display = 'none'; }
+  function mostrarInstalar() {
+    if (instalada) return;
+    document.getElementById('instalarTxt').innerHTML = '<b>Instalá Buen Provecho</b><br>Queda en tu pantalla de inicio como una app más.';
+    document.getElementById('instalarBtn').style.display = 'inline-block';
     document.getElementById('instalar').style.display = 'flex';
   }
-  var instalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); pedidoInstalar = e;
-    mostrarInstalar('<b>Instalá Buen Provecho</b><br>Queda en tu celular como una app más.', true);
-  });
-  document.getElementById('instalarBtn').onclick = function () {
-    if (!pedidoInstalar) return;
-    pedidoInstalar.prompt();
-    pedidoInstalar.userChoice.then(function () { pedidoInstalar = null; document.getElementById('instalar').style.display = 'none'; });
-  };
-  window.addEventListener('appinstalled', function () { document.getElementById('instalar').style.display = 'none'; });
-  if (!instalada && /iphone|ipad|ipod/i.test(navigator.userAgent)) {
-    mostrarInstalar('<b>Instalá Buen Provecho</b><br>Tocá <b>Compartir</b> abajo y después <b>Agregar a pantalla de inicio</b>.', false);
+  function cerrarGuia() { document.getElementById('guia').classList.remove('visible'); document.getElementById('guiaFlecha').style.display = 'none'; }
+  function guia(html, flecha) {
+    document.getElementById('guiaHoja').innerHTML = html + '<button class="boton" onclick="cerrarGuia()">Entendido</button>';
+    document.getElementById('guiaFlecha').style.display = flecha ? 'block' : 'none';
+    document.getElementById('guia').classList.add('visible');
   }
+  function instalarApp() {
+    if (pedidoInstalar) {
+      // Android y computadoras: el navegador muestra su ventana de instalación y la app queda en la pantalla de inicio.
+      pedidoInstalar.prompt();
+      pedidoInstalar.userChoice.then(function (r) {
+        pedidoInstalar = null;
+        if (r && r.outcome === 'accepted') { ocultarInstalar(); avisar('¡Listo! Buen Provecho quedó en tu pantalla de inicio.'); }
+      });
+      return;
+    }
+    if (esIOS) {
+      guia('<h3>Instalar en iPhone</h3><div style="color:#5f6368">Apple no deja instalar con un solo botón. Son dos toques:</div>' +
+        '<ol><li>Tocá <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg></span> <b>Compartir</b>, abajo en el medio.</li>' +
+        '<li>Bajá y tocá <b>Agregar a pantalla de inicio</b>, y después <b>Agregar</b>.</li></ol>' +
+        '<div style="font-size:14px;color:#5f6368;margin-bottom:12px">Tiene que estar abierta en Safari. Si la abriste desde WhatsApp, tocá primero los tres puntos y elegí <b>Abrir en Safari</b>.</div>', true);
+      return;
+    }
+    guia('<h3>Instalar la app</h3><div style="color:#5f6368">Tu navegador todavía no habilitó el botón. Hacelo así:</div>' +
+      '<ol><li>Tocá el menú <b>⋮</b> arriba a la derecha.</li><li>Elegí <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li></ol>' +
+      '<div style="font-size:14px;color:#5f6368;margin-bottom:12px">Funciona mejor en Chrome. Si la abriste desde WhatsApp, tocá los tres puntos y elegí <b>Abrir en Chrome</b>.</div>', false);
+  }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedidoInstalar = e; mostrarInstalar(); });
+  window.addEventListener('appinstalled', function () { instalada = true; ocultarInstalar(); });
+  document.getElementById('instalarBtn').onclick = instalarApp;
+  mostrarInstalar();
   if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
 
   leerLocal();
