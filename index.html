@@ -334,7 +334,7 @@
     var h = '<div class="explica">' + (primera ? '¡Bienvenido! Anotate con tu nombre y tu celular. <b>Se hace una sola vez</b>: después entrás directo.' : 'Tus datos. Cambiá lo que necesites y tocá <b>Guardar mis datos</b>.') + '</div>';
     h += '<div class="caja"><label class="campo" for="nombre">Tu nombre y apellido</label><input type="text" id="nombre" autocomplete="name" value="' + esc(borrador.nombre) + '" placeholder="Ej.: María Pérez" oninput="borrador.nombre=this.value">' +
       '<label class="campo" for="celular">Tu celular</label><input type="tel" id="celular" inputmode="numeric" autocomplete="tel" value="' + esc(borrador.celular) + '" placeholder="Ej.: 099 123 456" oninput="borrador.celular=this.value">' +
-      '<label class="campo" for="lugar">¿Dónde trabajás?<small>La empresa, el sector o el lugar donde te entregamos la vianda.</small></label><input type="text" id="lugar" maxlength="100" autocomplete="organization" value="' + esc(borrador.lugar) + '" placeholder="Ej.: Cipriani, cocina del hotel" oninput="borrador.lugar=this.value">' +
+      '</div><div class="caja">' + campoLugar() + '</div><div class="caja">' +
       marca('acepta', borrador.acepta, 'Quiero recibir el menú del día por WhatsApp', 'Te llega a este celular. Te podés dar de baja cuando quieras desde Mis datos.') + '</div>';
     if (!primera) h += '<div class="titulo-grupo">Restricciones</div>' + listaRestricciones() + '<button class="boton sec" style="width:100%;margin-top:6px" onclick="verCreditos()">Créditos de las fotos</button>';
     return h;
@@ -344,7 +344,24 @@
     return '<button type="button" class="marca' + (si ? ' si' : '') + '" id="' + id + '" onclick="tocarMarca(\'' + id + '\')"><span class="tilde">' + (si ? '✓' : '') + '</span><span>' + esc(texto) + (ayuda ? '<small>' + esc(ayuda) + '</small>' : '') + '</span></button>';
   }
 
+  // Lugares de trabajo para elegir con un toque. "Otro lugar" deja escribir cualquier otro.
+  var LUGARES = ['Parador Lido', 'Parador Casa Blanca', 'Locanda', 'Casino'];
+  function esOtroLugar() { return !!(borrador.lugarOtro || (borrador.lugar && LUGARES.indexOf(borrador.lugar) < 0)); }
+  function campoLugar() {
+    var otro = esOtroLugar();
+    var h = '<label class="campo">¿Dónde trabajás?<small>Tocá tu lugar de trabajo. Ahí te entregamos la vianda.</small></label>';
+    LUGARES.forEach(function (l, i) { h += marca('l' + i, !otro && borrador.lugar === l, l); });
+    h += marca('lotro', otro, 'Otro lugar');
+    if (otro) h += '<input type="text" id="lugar" maxlength="100" autocomplete="organization" value="' + esc(LUGARES.indexOf(borrador.lugar) < 0 ? borrador.lugar || '' : '') + '" placeholder="Escribí dónde trabajás" oninput="borrador.lugar=this.value" style="margin-top:4px">';
+    return h;
+  }
+
   function tocarMarca(id) {
+    if (id === 'lotro') {
+      borrador.lugarOtro = true; if (LUGARES.indexOf(borrador.lugar) > -1) borrador.lugar = '';
+      dibujar(true); var i = document.getElementById('lugar'); if (i) i.focus(); return;
+    }
+    if (/^l\d$/.test(id)) { borrador.lugar = LUGARES[Number(id.slice(1))]; borrador.lugarOtro = false; dibujar(true); return; }
     if (id === 'acepta') borrador.acepta = !borrador.acepta;
     else if (id === 'ninguna') { borrador.restricciones = []; borrador.detalle = ''; }
     else {
@@ -369,7 +386,7 @@
     if (n.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '').length < 3) { avisar('Escribí tu nombre y apellido.', true); return null; }
     if (c.length < 8 || c.length > 15) { avisar('Revisá el celular. Tiene que tener entre 8 y 15 números.', true); return null; }
     var l = String(borrador.lugar || '').trim();
-    if (l.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]/g, '').length < 2) { avisar('Escribí dónde trabajás.', true); return null; }
+    if (l.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]/g, '').length < 2) { avisar(esOtroLugar() ? 'Escribí dónde trabajás.' : 'Elegí dónde trabajás.', true); return null; }
     if (borrador.restricciones.some(function (r) { return PIDEN_DETALLE.indexOf(r) > -1; }) && !String(borrador.detalle).trim()) { avisar('Escribí el detalle de tu alergia o restricción.', true); return null; }
     return { nombre: n, celular: c, lugar: l };
   }
